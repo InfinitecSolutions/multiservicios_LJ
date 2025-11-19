@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiservicios LJ - Reparación y Mantenimiento de Electrodomésticos</title>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1e40af; /* Azul */
+            --secondary-color: #10b981; /* Verde */
+            --accent-color: #059669; /* Verde más oscuro */
+            --text-dark: #000000; /* Negro */
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Animación de carga */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-container.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .logo-loader {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .logo-loader::before {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--white);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .logo-loader-text {
+            position: absolute;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--primary-color);
+            z-index: 1;
+        }
+        
+        .logo-loader-icon {
+            position: absolute;
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            animation: rotate 2s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.7; }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            position: relative;
+            margin-right: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logo-icon::before {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--white);
+        }
+        
+        .logo-icon-text {
+            position: absolute;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            z-index: 1;
+        }
+        
+        .logo-icon i {
+            position: absolute;
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-left: 2rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--text-dark);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            text-align: center;
+            color: var(--white);
+            padding: 2rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            max-width: 800px;
+        }
+        
+        .slide-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .slide-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .indicator.active {
+            background-color: var(--white);
+        }
+        
+        /* Catálogo de Servicios */
+        .services {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .service-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background-color: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .service-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .service-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card .btn {
+            font-size: 0.9rem;
+            padding: 8px 16px;
+        }
+        
+        /* Sección de Contacto */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .contact-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .contact-form {
+            background-color: var(--bg-light);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        
+        .form-indicator {
+            display: flex;
+            align-items: center;
+        }
+        
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e5e7eb;
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+        
+        .step.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: var(--text-dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .urgency-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .urgency-option {
+            display: flex;
+            align-items: center;
+            background-color: var(--white);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .urgency-option:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .urgency-option input[type="radio"] {
+            margin-right: 8px;
+        }
+        
+        .urgency-option.selected {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        /* Mapa */
+        .map-container {
+            height: 300px;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .map-placeholder {
+            height: 100%;
+            width: 100%;
+            background-color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+        
+        /* Notificación */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            z-index: 1001;
+            max-width: 350px;
+        }
+        
+        .notification.show {
+            display: flex;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .notification i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-right: 15px;
+        }
+        
+        .notification-content h4 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+        
+        .notification-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-section p, .footer-section li {
+            color: #d1d5db;
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Media Queries para Responsividad */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: var(--shadow);
+                padding: 20px 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 0;
+                padding: 10px 0;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .slide-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-form {
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .notification {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animación de carga -->
+    <div class="loader-container" id="loader">
+        <div class="logo-loader">
+            <div class="logo-loader-text">LJ</div>
+            <i class="fas fa-home logo-loader-icon"></i>
+        </div>
+        <p style="margin-top: 20px; color: var(--primary-color); font-weight: 600;">Cargando Multiservicios LJ...</p>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-icon-text">LJ</div>
+                    <i class="fas fa-home"></i>
+                </div>
+                <span>Multiservicios LJ</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link">Servicios</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="slide active" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/seed/plomeria/1200/500.jpg');">
+            <div class="slide-content">
+                <h1>Servicios de Plomería Profesional</h1>
+                <p>Instalaciones, reparaciones y mantenimiento de sistemas hidráulicos, gas, calentadores solares y más.</p>
+                <a href="#services" class="btn">Ver Servicios</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/seed/electricidad/1200/500.jpg');">
+            <div class="slide-content">
+                <h1>Instalaciones Eléctricas Seguras</h1>
+                <p>Instalaciones completas residenciales y domésticas con la máxima calidad y garantía.</p>
+                <a href="#services" class="btn">Ver Servicios</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/seed/refrigeracion/1200/500.jpg');">
+            <div class="slide-content">
+                <h1>Reparación de Refrigeración</h1>
+                <p>Reparación de refrigeradores, recarga de gas y mantenimiento general para mantener tus alimentos frescos.</p>
+                <a href="#services" class="btn">Ver Servicios</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/seed/electrodomesticos/1200/500.jpg');">
+            <div class="slide-content">
+                <h1>Reparación de Electrodomésticos</h1>
+                <p>Expertos en la reparación de línea blanca, licuadoras, hornos de microondas, planchas y más.</p>
+                <a href="#services" class="btn">Ver Servicios</a>
+            </div>
+        </div>
+        <div class="slide-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Servicios -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Ofrecemos soluciones integrales para el mantenimiento y reparación de tus electrodomésticos y sistemas del hogar.</p>
+            </div>
+            
+            <div class="service-tabs">
+                <button class="tab-btn active" data-tab="plomeria">Plomería</button>
+                <button class="tab-btn" data-tab="electricidad">Electricidad</button>
+                <button class="tab-btn" data-tab="refrigeracion">Refrigeración</button>
+                <button class="tab-btn" data-tab="electrodomesticos">Electrodomésticos</button>
+                <button class="tab-btn" data-tab="electronica">Electrónica</button>
+            </div>
+            
+            <div class="service-content active" id="plomeria">
+                <div class="service-grid">
+                    <div class="service-card" data-service="Gas">
+                        <i class="fas fa-fire"></i>
+                        <h3>Gas</h3>
+                        <p>Instalación y reparación de sistemas de gas con la máxima seguridad.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Instalaciones Hidráulicas">
+                        <i class="fas fa-faucet"></i>
+                        <h3>Instalaciones Hidráulicas</h3>
+                        <p>Diseño e instalación de sistemas de agua potable y drenaje.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Sistemas de Bombeo">
+                        <i class="fas fa-water"></i>
+                        <h3>Sistemas de Bombeo</h3>
+                        <p>Instalación y mantenimiento de sistemas de bombeo de agua.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Calentador Solar">
+                        <i class="fas fa-solar-panel"></i>
+                        <h3>Calentador Solar</h3>
+                        <p>Instalación y reparación de calentadores solares para ahorrar energía.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Boiler">
+                        <i class="fas fa-temperature-high"></i>
+                        <h3>Boiler</h3>
+                        <p>Reparación y mantenimiento de boilers de gas y eléctricos.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Sisternas">
+                        <i class="fas fa-toilet"></i>
+                        <h3>Sisternas</h3>
+                        <p>Reparación e instalación de sisternas y WC.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-content" id="electricidad">
+                <div class="service-grid">
+                    <div class="service-card" data-service="Instalaciones Completas Residenciales / Domesticas">
+                        <i class="fas fa-plug"></i>
+                        <h3>Instalaciones Completas</h3>
+                        <p>Instalaciones eléctricas completas para residencias y domicilios.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-content" id="refrigeracion">
+                <div class="service-grid">
+                    <div class="service-card" data-service="Reparacion de Refrigeradores">
+                        <i class="fas fa-snowflake"></i>
+                        <h3>Reparación de Refrigeradores</h3>
+                        <p>Diagnóstico y reparación de todo tipo de refrigeradores.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Recarga de Gas">
+                        <i class="fas fa-wind"></i>
+                        <h3>Recarga de Gas</h3>
+                        <p>Recarga de gas refrigerante para aire acondicionado y refrigeradores.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Mantenimiento en General">
+                        <i class="fas fa-wrench"></i>
+                        <h3>Mantenimiento en General</h3>
+                        <p>Mantenimiento preventivo y correctivo de sistemas de refrigeración.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-content" id="electrodomesticos">
+                <div class="service-grid">
+                    <div class="service-card" data-service="Licuadoras">
+                        <i class="fas fa-blender"></i>
+                        <h3>Licuadoras</h3>
+                        <p>Reparación de licuadoras de todas las marcas y modelos.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Hornos de Micro Ondas">
+                        <i class="fas fa-microscope"></i>
+                        <h3>Hornos de Microondas</h3>
+                        <p>Reparación y mantenimiento de hornos de microondas.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                    <div class="service-card" data-service="Planchas">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>Planchas</h3>
+                        <p>Reparación de planchas de ropa y otros aparatos de planchado.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-content" id="electronica">
+                <div class="service-grid">
+                    <div class="service-card" data-service="Reparacion de TV y Smart TV">
+                        <i class="fas fa-tv"></i>
+                        <h3>Reparación de TV y Smart TV</h3>
+                        <p>Reparación especializada de televisores y Smart TV de todas las marcas.</p>
+                        <button class="btn solicitar-btn">Solicitar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contact" class="contact">
+        <div class="container contact-container">
+            <div class="section-title">
+                <h2>Solicitar Servicio</h2>
+                <p>Completa el siguiente formulario para solicitar una revisión sin costo.</p>
+            </div>
+            
+            <div class="contact-form">
+                <form id="service-form">
+                    <div class="form-header">
+                        <h3 class="form-title">Solicitud de Servicio</h3>
+                        <div class="form-indicator">
+                            <div class="step active">1</div>
+                            <div class="step">2</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 1: Información Personal y Servicio -->
+                    <div class="form-step active" id="step-1">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre Completo</label>
+                                <input type="text" id="name" class="form-control" placeholder="Ingresa tu nombre completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Ingresa tu número de teléfono" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Categoría de Servicio</label>
+                                <select id="category" class="form-control" required>
+                                    <option value="">Selecciona una categoría</option>
+                                    <option value="Refrigeracion">Refrigeración</option>
+                                    <option value="Electrodomesticos">Electrodomésticos y Línea Blanca</option>
+                                    <option value="Electronica">Electrónica</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Servicio Específico</label>
+                                <select id="service" class="form-control" required>
+                                    <option value="">Primero selecciona una categoría</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="brand">Marca del Aparato</label>
+                                <select id="brand" class="form-control" required>
+                                    <option value="">Selecciona una marca</option>
+                                    <option value="LG">LG</option>
+                                    <option value="Samsung">Samsung</option>
+                                    <option value="Whirlpool">Whirlpool</option>
+                                    <option value="Mabe">Mabe</option>
+                                    <option value="General Electric">General Electric</option>
+                                    <option value="Panasonic">Panasonic</option>
+                                    <option value="Sony">Sony</option>
+                                    <option value="Hisense">Hisense</option>
+                                    <option value="Toshiba">Toshiba</option>
+                                    <option value="Otra">Otra</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="damage-type">Tipo de Daño</label>
+                                <select id="damage-type" class="form-control" required>
+                                    <option value="">Selecciona el tipo de daño</option>
+                                    <option value="No enciende">No enciende</option>
+                                    <option value="No funciona correctamente">No funciona correctamente</option>
+                                    <option value="Mantenimiento">Mantenimiento</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Descripción Adicional</label>
+                            <textarea id="description" class="form-control" rows="4" placeholder="Describe brevemente el problema que presentas"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancel-btn">Cancelar</button>
+                            <button type="button" class="btn" id="next-step-1">Siguiente</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 2: Ubicación -->
+                    <div class="form-step" id="step-2">
+                        <div class="form-group">
+                            <label for="cp">Código Postal</label>
+                            <input type="text" id="cp" class="form-control" placeholder="Ingresa tu código postal" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="alcaldia">Alcaldía / Municipio</label>
+                                <select id="alcaldia" class="form-control" required>
+                                    <option value="">Selecciona una alcaldía</option>
+                                    <option value="Álvaro Obregón">Álvaro Obregón</option>
+                                    <option value="Azcapotzalco">Azcapotzalco</option>
+                                    <option value="Benito Juárez">Benito Juárez</option>
+                                    <option value="Coyoacán">Coyoacán</option>
+                                    <option value="Cuajimalpa de Morelos">Cuajimalpa de Morelos</option>
+                                    <option value="Cuauhtémoc">Cuauhtémoc</option>
+                                    <option value="Gustavo A. Madero">Gustavo A. Madero</option>
+                                    <option value="Iztacalco">Iztacalco</option>
+                                    <option value="Iztapalapa">Iztapalapa</option>
+                                    <option value="La Magdalena Contreras">La Magdalena Contreras</option>
+                                    <option value="Miguel Hidalgo">Miguel Hidalgo</option>
+                                    <option value="Milpa Alta">Milpa Alta</option>
+                                    <option value="Tláhuac">Tláhuac</option>
+                                    <option value="Tlalpan">Tlalpan</option>
+                                    <option value="Venustiano Carranza">Venustiano Carranza</option>
+                                    <option value="Xochimilco">Xochimilco</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="colonia">Colonia</label>
+                                <select id="colonia" class="form-control" required>
+                                    <option value="">Primero selecciona una alcaldía</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calle">Calle</label>
+                                <input type="text" id="calle" class="form-control" placeholder="Ingresa tu calle" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="numero">Número</label>
+                                <input type="text" id="numero" class="form-control" placeholder="Ingresa tu número exterior e interior" required>
+                            </div>
+                        </div>
+                        
+                        <div class="map-container" id="map-container">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <p>Mapa de ubicación</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nivel de Urgencia</label>
+                            <div class="urgency-group">
+                                <div class="urgency-option">
+                                    <input type="radio" id="urgency-low" name="urgency" value="Baja">
+                                    <label for="urgency-low">Baja</label>
+                                </div>
+                                <div class="urgency-option">
+                                    <input type="radio" id="urgency-medium" name="urgency" value="Media">
+                                    <label for="urgency-medium">Media</label>
+                                </div>
+                                <div class="urgency-option">
+                                    <input type="radio" id="urgency-high" name="urgency" value="Alta">
+                                    <label for="urgency-high">Alta</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="prev-step-2">Anterior</button>
+                            <button type="submit" class="btn">Enviar Solicitud</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nosotros</h3>
+                    <p>En Multiservicios LJ ofrecemos soluciones integrales para el mantenimiento y reparación de electrodomésticos y sistemas del hogar. Contamos con personal capacitado y experiencia comprobada.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Servicios</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Plomería</li>
+                        <li><i class="fas fa-check-circle"></i> Electricidad</li>
+                        <li><i class="fas fa-check-circle"></i> Refrigeración</li>
+                        <li><i class="fas fa-check-circle"></i> Electrodomésticos</li>
+                        <li><i class="fas fa-check-circle"></i> Electrónica</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Ciudad de México, México</li>
+                        <li><i class="fas fa-phone"></i> +52 55 1343 2086</li>
+                        <li><i class="fas fa-envelope"></i> info@multiservicioslj.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Horario de Atención</h3>
+                    <ul>
+                        <li><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 - 18:00</li>
+                        <li><i class="fas fa-clock"></i> Sábados: 9:00 - 14:00</li>
+                        <li><i class="fas fa-clock"></i> Domingos: Cerrado</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Multiservicios LJ. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <div class="whatsapp-float" id="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Notificación -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div class="notification-content">
+            <h4>¡Solicitud Enviada!</h4>
+            <p>Tu solicitud de servicio ha sido enviada correctamente. Nos comunicaremos contigo pronto.</p>
+        </div>
+    </div>
+
+    <script>
+        // Datos de colonias por alcaldía (versión simplificada)
+        const coloniasPorAlcaldia = {
+            "Álvaro Obregón": ["Álamos", "Bosques de las Lomas", "Clavería", "Desierto de los Leones", "Florida", "Guadalupe Inn", "Jardines del Pedregal", "La Bombilla", "Magdalena Mixiuhca", "Olivar de los Padres", "Padierna", "Pueblo Ahuizotla", "San Ángel", "San Bartolo Ameyalco", "San Bernabé", "San Jerónimo", "San José Tacubaya", "Santa Lucía", "Tlacpac", "Tizapán", "Vasco de Quiroga", "Volcanes"],
+            "Azcapotzalco": ["Agrícola Oriental", "Ahuizotla", "Ampl. Asturias", "Ampl. San Juan Ixhuatepec", "Angelópolis", "Barrio San Antonio", "Barrio San Mateo", "Barrio San Sebastián", "Bosques de Aragón", "Buenos Aires", "Campestre Potrero", "Casas Alegres", "Casa Blanca", "Clavería", "Cruz Blanca", "El Rosario", "Ejidos de San Juan Ixhuatepec", "El Recreo", "El Rosario", "El Salto", "Fátima", "Fracc. Ceylán", "Fracc. San Isidro", "Fracc. San José", "Fracc. Villas de Azcapotzalco", "Guadalupe", "Hogar y Progreso", "Hogar Infonavit", "Huayatla", "Industrial Vallejo", "Isla del Carmen", "Jardín Azpeitia", "Jardín San Mateo", "La Concepción", "La Esmeralda", "La Loma", "La Pastora", "La Pradera", "Lindavista", "Lomas de Sotelo", "Lomas de Tecamachalco", "Los Ángeles", "Los Cipreses", "Los Laureles", "Los Pinos", "Margarita Maza de Juárez", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Monte Alto", "Monte Cármen", "Nápoles", "Nueva Santa María", "Obrero Popular", "Obrera", "Parque San Andrés", "Parque Tlalpan", "Patriotismo", "Peralvillo", "Peralvillo Centro", "Peralvillo Oriente", "Peralvillo Poniente", "Polanco IV Sección", "Polanco V Sección", "Potrero", "Prados del Rosario", "Progreso Nacional", "Pueblo San Juan Ixhuatepec", "Pueblo San Mateo Tlatilhuac", "Pueblo Santa Isabel Tola", "Pueblo Santa Martha Acatitla", "Pueblo Santiago Ahuizotla", "Pueblo Santo Domingo", "Pueblo Tacuba", "Pueblo Tacubaya", "Pueblo Xochimilco", "Reforma", "Residencial Aragón", "Residencial del Bosque", "Residencial Emperadores", "Residencial Galaxia", "Residencial San José", "Roma Norte", "Roma Sur", "Rosario", "Rústica", "San Agustín", "San Antonio", "San Bartolo Atepehuacan", "San Felipe de Jesús", "San Felipe de Jesús Oriente", "San Felipe de Jesús Poniente", "San Francisco", "San Isidro", "San Jacinto", "San José de los Cedros", "San José de la Escalera", "San José de los Cedros", "San Juan Ixhuatepec", "San Juan Tlihuac", "San Lorenzo Tlatenco", "San Marcos", "San Martín Xochinahuac", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago Ahuizotla", "Santo Domingo", "Santo Tomás", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Hab. Lomas de Sotelo", "Unidad Hab. San Juan de Aragón", "Unidad Hab. Santa Cruz", "Unidad Hab. Tlatelolco", "Unidad Modelo", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz Narvarte", "Villa de Aragón", "Villa del Rosario", "Villa Galeana", "Villa Hermosa", "Villa Obregón", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Benito Juárez": ["Actipan", "Buenos Aires", "Ciudad de los Deportes", "Condesa", "Coyoacán", "Cuauhtémoc", "Del Carmen", "Del Valle", "Escandón", "Extremadura", "General Anaya", "Guerrero", "Hipódromo", "Hipódromo Condesa", "Iztacalco", "Iztapalapa", "Juárez", "Mixcoac", "Nápoles", "Noche Buena", "Norte 44", "Portales", "Roma Norte", "Roma Sur", "San Ángel", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Martín", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Cruz", "Santa Catarina", "Santa María", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Coyoacán": ["Campestre Churubusco", "Ciudad Universitaria", "Copilco", "Copilco El Alto", "Copilco Universidad", "Coyoacán", "Cruz del Sur", "Cuauhtémoc", "Del Carmen", "Del Valle", "El Centinela", "El Mirador", "El Parque", "El Rosedal", "Ejército de Oriente", "Ex-Hacienda Coapa", "Extremadura", "Florida", "General Anaya", "Guadalupe Inn", "Héroes de Padierna", "Hogar", "Huipulco", "Isidro Fabela", "La Concepción", "La Candelaria", "La Concepción", "La Cruz", "La Joya", "La Laguna", "Lomas de Angelópolis", "Lomas de Plateros", "Lomas de Padierna", "Lomas de San Ángel", "Lomas de Santa Cruz", "Lomas del Sur", "Los Cipreses", "Los Girasoles", "Los Morales", "Los Pedregales", "Miguel Hidalgo", "Miravalles", "Mixcoac", "Nativitas", "Nochistongo", "Nopalera", "Obrera", "Padierna", "Parque San Andrés", "Pedregal de Santo Domingo", "Pedregal de Santa Úrsula", "Penthièvre", "Pueblo de Santa Úrsula Coapa", "Pueblo Santa Catarina", "Pueblo Santa Úrsula", "Residencial Emperadores", "Roma Norte", "Roma Sur", "San Ángel", "San Antonio", "San Bartolo", "San Buenaventura", "San Francisco", "San Jerónimo", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Catarina", "Santa Cruz Atoyac", "Santa Úrsula", "Santiago", "Santo Domingo", "Santo Tomás", "Taxqueña", "Tetelco", "Tetlin", "Tlacopac", "Tlalpan", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Cuajimalpa de Morelos": ["Adolfo López Mateos", "Agrícola", "Ampliación San Mateo", "Barrio de Santa Cruz", "Barrio San Lorenzo", "Barrio San Pedro", "Bosques de la Reforma", "Cañada", "Cerro del Judío", "Contadero", "Cuajimalpa", "Desarrollo Urbano", "El Capulín", "El Lucero", "El Mirador", "El Molino", "El Ojito", "El Pedregal", "El Peñón", "El Rosal", "El Rosario", "El Tanque", "Ex-Hacienda de Los Morales", "Ex-Hacienda de Santa Mónica", "Fracc. Lomas de Vista Hermosa", "Fracc. Real del Monte", "Fracc. San Lorenzo Acopilco", "Fracc. San Mateo", "Fracc. Villas de la Loma", "Guadalupe", "Héroes de Padierna", "Huayatla", "La Cañada", "La Concepción", "La Cuchilla", "La Estancia", "La Loma", "La Lonja", "La Malinche", "La Marquesa", "La Palma", "La Pedregal", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Cedros", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magaña", "Miguel Hidalgo", "Mirador", "Nopalera", "Palo Alto", "Parque Residencial", "Paseo del Pedregal", "Patria", "Patriotismo", "Pedregal de San Ángel", "Pueblo de Cuajimalpa", "Pueblo de San Lorenzo Acopilco", "Pueblo de San Mateo Tlaltenango", "Pueblo de Santa Rosa", "Pueblo de San Bartolo", "Pueblo de San Bernabé", "Pueblo de San José", "Pueblo de San Lucas", "Pueblo de San Miguel", "Pueblo de San Pablo", "Pueblo de San Pedro", "Pueblo de San Salvador", "Pueblo de San Sebastián", "Pueblo de Santa Catarina", "Pueblo de Santa Cruz", "Santa Fe", "Santa Mónica", "Santa Rosa", "Santa Úrsula", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Pueblo de Toluca", "Pueblo de Xochimilco", "Pueblo de Zumpango", "Real del Monte", "Rinconada de la Loma", "Rinconada de Santa Fe", "Rinconada del Pedregal", "Rinconada San Mateo", "Rinconada Tepetitla", "San Antonio", "San Bartolo", "San Bernabé", "San Cristóbal", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Catarina", "Santa Cruz", "Santa Fe", "Santa Mónica", "Santa Rosa", "Santa Úrsula", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Cuauhtémoc": ["Alamos", "Buenos Aires", "Centro", "Condesa", "Cuauhtémoc", "Doctores", "Ex-Hacienda de Santa Mónica", "Ex-Hacienda del Rosario", "Ex-Hacienda Padierna", "Ex-Hacienda San Antonio", "Ex-Hacienda San Juan", "Ex-Hacienda San Mateo", "Ex-Hacienda San Pablo", "Ex-Hacienda Santa Fe", "Ex-Hacienda Santa Lucía", "Ex-Hacienda Santa María", "Ex-Hacienda Tlatelolco", "Ex-Hacienda Tlatilco", "Ex-Hacienda Tlatilpan", "Ex-Hacienda Tolnahuac", "Ex-Hacienda Toluca", "Ex-Hacienda Xochimilco", "Ex-Hacienda Zumpango", "Guerrero", "Hipódromo", "Hipódromo Condesa", "Juárez", "Lomas de Angelópolis", "Lomas de Plateros", "Lomas de Padierna", "Lomas de San Ángel", "Lomas de Santa Cruz", "Lomas del Sur", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Portales", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo"],
+            "Gustavo A. Madero": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Iztacalco": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Iztapalapa": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "La Magdalena Contreras": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Miguel Hidalgo": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Milpa Alta": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Tláhuac": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Tlalpan": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Venustiano Carranza": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Xochimilco": ["Agrícola Oriental", "Arenal", "Bondojito", "Caltongo", "Casas Alemán", "Cerro Gordo", "Ciudad de los Deportes", "Cuautepec", "Cuautepec de Madero", "Cultos Militares", "Deportivo Los Pinos", "Ejército de Oriente", "El Rosario", "Estrella", "Fátima", "Fuentes Brotantes", "Guadalupe", "Guerrero", "Hogar", "Industrial", "Ixtacalco", "Iztacalco", "Iztapalapa", "Jamaica", "La Joya", "La Laguna", "La Malinche", "La Pastora", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lindavista", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Ángeles", "Los Cipreses", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magdalena", "Magdalena Mixiuhca", "Magdalena de las Salinas", "Magdalena Tlatelolco", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Mixcoac", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Patriotismo", "Pedregal de San Ángel", "Peralvillo", "Portales", "Progreso Nacional", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"]
+        };
+
+        // Ocultar animación de carga cuando la página esté completamente cargada
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                }
+            }, 1500);
+        });
+        
+        // Menú móvil
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Slider de Hero - Cambiado a 1.5 segundos
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // Cambiar de slide cada 1.5 segundos (1500 ms)
+        setInterval(nextSlide, 1500);
+        
+        // Event listeners para los indicadores
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Pestañas de servicios
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const serviceContents = document.querySelectorAll('.service-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                // Desactivar todas las pestañas y contenidos
+                tabBtns.forEach(b => b.classList.remove('active'));
+                serviceContents.forEach(content => content.classList.remove('active'));
+                
+                // Activar la pestaña seleccionada
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Botones de solicitar servicio en las tarjetas
+        const solicitarBtns = document.querySelectorAll('.solicitar-btn');
+        
+        solicitarBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const service = btn.closest('.service-card').getAttribute('data-service');
+                const category = btn.closest('.service-content').id;
+                
+                // Abrir el formulario
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                
+                // Pre-seleccionar la categoría y servicio
+                setTimeout(() => {
+                    document.getElementById('category').value = category.charAt(0).toUpperCase() + category.slice(1);
+                    updateServiceOptions();
+                    document.getElementById('service').value = service;
+                }, 500);
+            });
+        });
+        
+        // Formulario de solicitud de servicio
+        const formSteps = document.querySelectorAll('.form-step');
+        const nextBtns = document.querySelectorAll('[id^="next-step"]');
+        const prevBtns = document.querySelectorAll('[id^="prev-step"]');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const steps = document.querySelectorAll('.step');
+        let currentStep = 0;
+        
+        function showStep(stepIndex) {
+            formSteps.forEach((step, index) => {
+                step.classList.toggle('active', index === stepIndex);
+            });
+            
+            // Actualizar indicadores de paso
+            steps.forEach((step, index) => {
+                step.classList.toggle('active', index <= stepIndex);
+            });
+            
+            currentStep = stepIndex;
+        }
+        
+        nextBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const stepNum = parseInt(btn.getAttribute('id').split('-')[2]);
+                
+                // Validar el paso actual antes de continuar
+                if (validateStep(stepNum)) {
+                    showStep(stepNum);
+                }
+            });
+        });
+        
+        prevBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const stepNum = parseInt(btn.getAttribute('id').split('-')[2]) - 1;
+                showStep(stepNum);
+            });
+        });
+        
+        cancelBtn.addEventListener('click', () => {
+            document.getElementById('service-form').reset();
+            showStep(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        function validateStep(step) {
+            let isValid = true;
+            const currentFormStep = document.getElementById(`step-${step}`);
+            const requiredFields = currentFormStep.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#ef4444';
+                    
+                    // Eliminar el borde rojo después de 3 segundos
+                    setTimeout(() => {
+                        field.style.borderColor = '';
+                    }, 3000);
+                }
+            });
+            
+            return isValid;
+        }
+        
+        // Actualizar opciones de servicio según la categoría seleccionada
+        const categorySelect = document.getElementById('category');
+        const serviceSelect = document.getElementById('service');
+        
+        categorySelect.addEventListener('change', updateServiceOptions);
+        
+        function updateServiceOptions() {
+            const category = categorySelect.value;
+            
+            // Limpiar opciones actuales
+            serviceSelect.innerHTML = '<option value="">Selecciona un servicio</option>';
+            
+            // Agregar opciones según la categoría
+            if (category === 'Refrigeracion') {
+                serviceSelect.innerHTML += `
+                    <option value="Reparacion de Refrigeradores">Reparacion de Refrigeradores</option>
+                    <option value="Recarga de Gas">Recarga de Gas</option>
+                    <option value="Mantenimiento en General">Mantenimiento en General</option>
+                `;
+            } else if (category === 'Electrodomesticos') {
+                serviceSelect.innerHTML += `
+                    <option value="Licuadoras">Licuadoras</option>
+                    <option value="Hornos de Micro Ondas">Hornos de Micro Ondas</option>
+                    <option value="Planchas">Planchas</option>
+                `;
+            } else if (category === 'Electronica') {
+                serviceSelect.innerHTML += `
+                    <option value="Reparacion de TV y Smart TV">Reparacion de TV y Smart TV</option>
+                `;
+            }
+        }
+        
+        // Actualizar colonias según la alcaldía seleccionada
+        const alcaldiaSelect = document.getElementById('alcaldia');
+        const coloniaSelect = document.getElementById('colonia');
+        
+        alcaldiaSelect.addEventListener('change', updateColonias);
+        
+        function updateColonias() {
+            const alcaldia = alcaldiaSelect.value;
+            
+            // Limpiar opciones actuales
+            coloniaSelect.innerHTML = '<option value="">Selecciona una colonia</option>';
+            
+            // Agregar colonias según la alcaldía
+            if (alcaldia && coloniasPorAlcaldia[alcaldia]) {
+                coloniasPorAlcaldia[alcaldia].forEach(colonia => {
+                    const option = document.createElement('option');
+                    option.value = colonia;
+                    option.textContent = colonia;
+                    coloniaSelect.appendChild(option);
+                });
+            }
+        }
+        
+        // Obtener ubicación
+        const cpInput = document.getElementById('cp');
+        
+        cpInput.addEventListener('input', () => {
+            const cp = cpInput.value;
+            
+            // Simular carga de datos por código postal (ejemplo básico)
+            if (cp.length === 5) {
+                // En una aplicación real, aquí se haría una llamada a una API
+                // Por ahora, solo simulamos algunos CPs conocidos
+                const cpData = {
+                    '06000': { alcaldia: 'Cuauhtémoc', colonia: 'Centro' },
+                    '06100': { alcaldia: 'Cuauhtémoc', colonia: 'Doctores' },
+                    '06700': { alcaldia: 'Benito Juárez', colonia: 'Nápoles' },
+                    '04500': { alcaldia: 'Coyoacán', colonia: 'Coyoacán' },
+                    '05300': { alcaldia: 'Álvaro Obregón', colonia: 'Álamos' }
+                };
+                
+                if (cpData[cp]) {
+                    document.getElementById('alcaldia').value = cpData[cp].alcaldia;
+                    updateColonias();
+                    document.getElementById('colonia').value = cpData[cp].colonia;
+                }
+            }
+        });
+        
+        // Opciones de urgencia
+        const urgencyOptions = document.querySelectorAll('.urgency-option');
+        
+        urgencyOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                urgencyOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                option.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+        
+        // Enviar formulario por WhatsApp
+        const serviceForm = document.getElementById('service-form');
+        
+        serviceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Obtener datos del formulario
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const category = document.getElementById('category').value;
+            const service = document.getElementById('service').value;
+            const brand = document.getElementById('brand').value;
+            const damageType = document.getElementById('damage-type').value;
+            const description = document.getElementById('description').value;
+            const cp = document.getElementById('cp').value;
+            const alcaldia = document.getElementById('alcaldia').value;
+            const colonia = document.getElementById('colonia').value;
+            const calle = document.getElementById('calle').value;
+            const numero = document.getElementById('numero').value;
+            const urgency = document.querySelector('input[name="urgency"]:checked')?.value || 'No especificado';
+            
+            // Crear mensaje para WhatsApp
+            const message = `*NUEVA SOLICITUD DE SERVICIO*%0A%0A` +
+                `*Datos del Cliente:*%0A` +
+                `Nombre: ${name}%0A` +
+                `Teléfono: ${phone}%0A%0A` +
+                `*Servicio Solicitado:*%0A` +
+                `Categoría: ${category}%0A` +
+                `Servicio: ${service}%0A` +
+                `Marca: ${brand}%0A` +
+                `Tipo de Daño: ${damageType}%0A%0A` +
+                `*Descripción del Problema:*%0A` +
+                `${description || 'No se proporcionó descripción adicional'}%0A%0A` +
+                `*Ubicación:*%0A` +
+                `C.P.: ${cp}%0A` +
+                `Alcaldía: ${alcaldia}%0A` +
+                `Colonia: ${colonia}%0A` +
+                `Calle: ${calle}%0A` +
+                `Número: ${numero}%0A%0A` +
+                `*Nivel de Urgencia:* ${urgency}`;
+            
+            // Abrir WhatsApp con el mensaje
+            const phoneNumber = "+525513432086";
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Mostrar notificación
+            showNotification();
+            
+            // Limpiar formulario y volver al inicio
+            setTimeout(() => {
+                serviceForm.reset();
+                showStep(0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
+        });
+        
+        // Botón flotante de WhatsApp
+        const whatsappFloat = document.getElementById('whatsapp-float');
+        
+        whatsappFloat.addEventListener('click', () => {
+            const phoneNumber = "+525513432086";
+            const message = "Hola, me gustaría solicitar una revisión sin costo.";
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        });
+        
+        // Mostrar notificación
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Smooth scrolling para enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
