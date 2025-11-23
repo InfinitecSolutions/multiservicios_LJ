@@ -597,7 +597,31 @@
             font-size: 1.1rem;
         }
         
-        /* Botón flotante de WhatsApp */
+        /* Botones flotantes */
+        .call-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .call-float:hover {
+            transform: scale(1.1);
+            background-color: var(--accent-color);
+        }
+        
         .whatsapp-float {
             position: fixed;
             bottom: 30px;
@@ -797,12 +821,19 @@
                 grid-template-columns: 1fr;
             }
             
-            .whatsapp-float {
+            .call-float, .whatsapp-float {
                 bottom: 20px;
-                right: 20px;
                 width: 50px;
                 height: 50px;
                 font-size: 1.5rem;
+            }
+            
+            .call-float {
+                left: 20px;
+            }
+            
+            .whatsapp-float {
+                right: 20px;
             }
             
             .notification {
@@ -1232,6 +1263,11 @@
         </div>
     </footer>
 
+    <!-- Botón flotante de llamada -->
+    <div class="call-float" id="call-float">
+        <i class="fas fa-phone"></i>
+    </div>
+
     <!-- Botón flotante de WhatsApp -->
     <div class="whatsapp-float" id="whatsapp-float">
         <i class="fab fa-whatsapp"></i>
@@ -1251,7 +1287,7 @@
         const coloniasPorAlcaldia = {
             "Álvaro Obregón": ["Álamos", "Bosques de las Lomas", "Clavería", "Desierto de los Leones", "Florida", "Guadalupe Inn", "Jardines del Pedregal", "La Bombilla", "Magdalena Mixiuhca", "Olivar de los Padres", "Padierna", "Pueblo Ahuizotla", "San Ángel", "San Bartolo Ameyalco", "San Bernabé", "San Jerónimo", "San José Tacubaya", "Santa Lucía", "Tlacpac", "Tizapán", "Vasco de Quiroga", "Volcanes"],
             "Azcapotzalco": ["Agrícola Oriental", "Ahuizotla", "Ampl. Asturias", "Ampl. San Juan Ixhuatepec", "Angelópolis", "Barrio San Antonio", "Barrio San Mateo", "Barrio San Sebastián", "Bosques de Aragón", "Buenos Aires", "Campestre Potrero", "Casas Alegres", "Casa Blanca", "Clavería", "Cruz Blanca", "El Rosario", "Ejidos de San Juan Ixhuatepec", "El Recreo", "El Rosario", "El Salto", "Fátima", "Fracc. Ceylán", "Fracc. San Isidro", "Fracc. San José", "Fracc. Villas de Azcapotzalco", "Guadalupe", "Hogar y Progreso", "Hogar Infonavit", "Huayatla", "Industrial Vallejo", "Isla del Carmen", "Jardín Azpeitia", "Jardín San Mateo", "La Concepción", "La Esmeralda", "La Loma", "La Pastora", "La Pradera", "Lindavista", "Lomas de Sotelo", "Lomas de Tecamachalco", "Los Ángeles", "Los Cipreses", "Los Laureles", "Los Pinos", "Margarita Maza de Juárez", "Mártires de Tacubaya", "Mazatlán", "Merced Gómez", "Militar Marte", "Miravalle", "Monte Alto", "Monte Cármen", "Nápoles", "Nueva Santa María", "Obrero Popular", "Obrera", "Parque San Andrés", "Parque Tlalpan", "Patriotismo", "Peralvillo", "Peralvillo Centro", "Peralvillo Oriente", "Peralvillo Poniente", "Polanco IV Sección", "Polanco V Sección", "Potrero", "Prados del Rosario", "Progreso Nacional", "Pueblo San Juan Ixhuatepec", "Pueblo San Mateo Tlatilhuac", "Pueblo Santa Isabel Tola", "Pueblo Santa Martha Acatitla", "Pueblo Santiago Ahuizotla", "Pueblo Santo Domingo", "Pueblo Tacuba", "Pueblo Tacubaya", "Pueblo Xochimilco", "Reforma", "Residencial Aragón", "Residencial del Bosque", "Residencial Emperadores", "Residencial Galaxia", "Residencial San José", "Roma Norte", "Roma Sur", "Rosario", "Rústica", "San Agustín", "San Antonio", "San Bartolo Atepehuacan", "San Felipe de Jesús", "San Felipe de Jesús Oriente", "San Felipe de Jesús Poniente", "San Francisco", "San Isidro", "San Jacinto", "San José de los Cedros", "San José de la Escalera", "San José de los Cedros", "San Juan Ixhuatepec", "San Juan Tlihuac", "San Lorenzo Tlatenco", "San Marcos", "San Martín Xochinahuac", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Bárbara", "Santa Catarina", "Santa Cruz", "Santa Cruz Atoyac", "Santa Cruz Meyehualco", "Santa Isabel Tola", "Santa Martha Acatitla", "Santa María", "Santa María la Ribera", "Santa Mónica", "Santiago Ahuizotla", "Santo Domingo", "Santo Tomás", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Hab. Lomas de Sotelo", "Unidad Hab. San Juan de Aragón", "Unidad Hab. Santa Cruz", "Unidad Hab. Tlatelolco", "Unidad Modelo", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz Narvarte", "Villa de Aragón", "Villa del Rosario", "Villa Galeana", "Villa Hermosa", "Villa Obregón", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
-            "Benito Juárez": ["Actipan", "Buenos Aires", "Ciudad de los Deportes", "Condesa", "Coyoacán", "Cuauhtémoc", "Del Carmen", "Del Valle", "Escandón", "Extremadura", "General Anaya", "Guerrero", "Hipódromo", "Hipódromo Condesa", "Iztacalco", "Iztapalapa", "Juárez", "Mixcoac", "Nápoles", "Noche Buena", "Norte 44", "Portales", "Roma Norte", "Roma Sur", "San Ángel", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Martín", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Cruz", "Santa Catarina", "Santa María", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
+            "Benito Juárez": ["Actipan", "Buenos Aires", "Ciudad de los Deportes", "Condesa", "Coyoacán", "Cuauhtémoc", "Del Carmen", "Del Valle", "Escandón", "Extremadura", "General Anaya", "Guerrero", "Hipódromo", "Hipódromo Condesa", "Iztacalco", "Iztapalapa", "Juárez", "Mixcoac", "Nápoles", "Noche Buena", "Norte 44", "Portales", "Roma Norte", "Roma Sur", "San Ángel", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Martín", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Cruz", "Santa Catarina", "Santa María", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
             "Coyoacán": ["Campestre Churubusco", "Ciudad Universitaria", "Copilco", "Copilco El Alto", "Copilco Universidad", "Coyoacán", "Cruz del Sur", "Cuauhtémoc", "Del Carmen", "Del Valle", "El Centinela", "El Mirador", "El Parque", "El Rosedal", "Ejército de Oriente", "Ex-Hacienda Coapa", "Extremadura", "Florida", "General Anaya", "Guadalupe Inn", "Héroes de Padierna", "Hogar", "Huipulco", "Isidro Fabela", "La Concepción", "La Candelaria", "La Concepción", "La Cruz", "La Joya", "La Laguna", "Lomas de Angelópolis", "Lomas de Plateros", "Lomas de Padierna", "Lomas de San Ángel", "Lomas de Santa Cruz", "Lomas del Sur", "Los Cipreses", "Los Girasoles", "Los Morales", "Los Pedregales", "Miguel Hidalgo", "Miravalles", "Mixcoac", "Nativitas", "Nochistongo", "Nopalera", "Obrera", "Padierna", "Parque San Andrés", "Pedregal de Santo Domingo", "Pedregal de Santa Úrsula", "Penthièvre", "Pueblo de Santa Úrsula Coapa", "Pueblo Santa Catarina", "Pueblo Santa Úrsula", "Residencial Emperadores", "Roma Norte", "Roma Sur", "San Ángel", "San Antonio", "San Bartolo", "San Buenaventura", "San Francisco", "San Jerónimo", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Catarina", "Santa Cruz Atoyac", "Santa Úrsula", "Santiago", "Santo Domingo", "Santo Tomás", "Taxqueña", "Tetelco", "Tetlin", "Tlacopac", "Tlalpan", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
             "Cuajimalpa de Morelos": ["Adolfo López Mateos", "Agrícola", "Ampliación San Mateo", "Barrio de Santa Cruz", "Barrio San Lorenzo", "Barrio San Pedro", "Bosques de la Reforma", "Cañada", "Cerro del Judío", "Contadero", "Cuajimalpa", "Desarrollo Urbano", "El Capulín", "El Lucero", "El Mirador", "El Molino", "El Ojito", "El Pedregal", "El Peñón", "El Rosal", "El Rosario", "El Tanque", "Ex-Hacienda de Los Morales", "Ex-Hacienda de Santa Mónica", "Fracc. Lomas de Vista Hermosa", "Fracc. Real del Monte", "Fracc. San Lorenzo Acopilco", "Fracc. San Mateo", "Fracc. Villas de la Loma", "Guadalupe", "Héroes de Padierna", "Huayatla", "La Cañada", "La Concepción", "La Cuchilla", "La Estancia", "La Loma", "La Lonja", "La Malinche", "La Marquesa", "La Palma", "La Pedregal", "La Pradera", "La Venta", "Las Águilas", "Las Brisas", "Las Cañadas", "Las Cruces", "Las Lomas", "Las Palmas", "Lomas de la Cañada", "Lomas de la Luz", "Lomas de la Loma", "Lomas de Vista Hermosa", "Lomas del Sur", "Los Cedros", "Los Girasoles", "Los Laureles", "Los Pinos", "Los Sauces", "Magaña", "Miguel Hidalgo", "Mirador", "Nopalera", "Palo Alto", "Parque Residencial", "Paseo del Pedregal", "Patria", "Patriotismo", "Pedregal de San Ángel", "Pueblo de Cuajimalpa", "Pueblo de San Lorenzo Acopilco", "Pueblo de San Mateo Tlaltenango", "Pueblo de Santa Rosa", "Pueblo de San Bartolo", "Pueblo de San Bernabé", "Pueblo de San José", "Pueblo de San Lucas", "Pueblo de San Miguel", "Pueblo de San Pablo", "Pueblo de San Pedro", "Pueblo de San Salvador", "Pueblo de San Sebastián", "Pueblo de Santa Catarina", "Pueblo de Santa Cruz", "Santa Fe", "Santa Mónica", "Santa Rosa", "Santa Úrsula", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Pueblo de Toluca", "Pueblo de Xochimilco", "Pueblo de Zumpango", "Real del Monte", "Rinconada de la Loma", "Rinconada de Santa Fe", "Rinconada del Pedregal", "Rinconada San Mateo", "Rinconada Tepetitla", "San Antonio", "San Bartolo", "San Bernabé", "San Cristóbal", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo", "San Miguel", "San Pablo", "San Pedro", "San Rafael", "San Salvador", "San Sebastián", "Santa Catarina", "Santa Cruz", "Santa Fe", "Santa Mónica", "Santa Rosa", "Santa Úrsula", "Santiago", "Santo Domingo", "Santo Tomás", "Tacubaya", "Tacuba", "Tlatelolco", "Tlatilco", "Tlatilpan", "Tolnahuac", "Unidad Cívica", "Unidad Habitacional", "Valle", "Valle Gómez", "Vallejo", "Vargas", "Vasco de Quiroga", "Vega", "Verónica", "Vértiz", "Vértiz Narvarte", "Villa", "Vista Hermosa", "Zacatecas", "Zamora", "Zapata", "Zaragoza"],
             "Cuauhtémoc": ["Alamos", "Buenos Aires", "Centro", "Condesa", "Cuauhtémoc", "Doctores", "Ex-Hacienda de Santa Mónica", "Ex-Hacienda del Rosario", "Ex-Hacienda Padierna", "Ex-Hacienda San Antonio", "Ex-Hacienda San Juan", "Ex-Hacienda San Mateo", "Ex-Hacienda San Pablo", "Ex-Hacienda Santa Fe", "Ex-Hacienda Santa Lucía", "Ex-Hacienda Santa María", "Ex-Hacienda Tlatelolco", "Ex-Hacienda Tlatilco", "Ex-Hacienda Tlatilpan", "Ex-Hacienda Tolnahuac", "Ex-Hacienda Toluca", "Ex-Hacienda Xochimilco", "Ex-Hacienda Zumpango", "Guerrero", "Hipódromo", "Hipódromo Condesa", "Juárez", "Lomas de Angelópolis", "Lomas de Plateros", "Lomas de Padierna", "Lomas de San Ángel", "Lomas de Santa Cruz", "Lomas del Sur", "Morelos", "Nápoles", "Noche Buena", "Norte 44", "Obrera", "Paseo de la Reforma", "Portales", "Roma Norte", "Roma Sur", "San Antonio", "San Bartolo", "San Buenaventura", "San Felipe", "San Francisco", "San Isidro", "San José", "San Juan", "San Lorenzo", "San Lucas", "San Marcos", "San Mateo"],
@@ -1268,7 +1304,7 @@
         };
 
         // Ocultar animación de carga cuando la página esté completamente cargada
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('load', () => {
             setTimeout(() => {
                 const loader = document.getElementById('loader');
                 if (loader) {
@@ -1555,7 +1591,7 @@
                 `Colonia: ${colonia}%0A` +
                 `Calle: ${calle}%0A` +
                 `Número: ${numero}%0A%0A` +
-                `*Nivel de Urgencia:* ${urgency}`;
+                `*Nivel de Urgencia:* ${urgencia}`;
             
             // Abrir WhatsApp con el mensaje
             const phoneNumber = "+525513432086";
@@ -1571,6 +1607,14 @@
                 showStep(0);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }, 2000);
+        });
+        
+        // Botón flotante de llamada
+        const callFloat = document.getElementById('call-float');
+        
+        callFloat.addEventListener('click', () => {
+            const phoneNumber = "+525513432086";
+            window.location.href = `tel:${phoneNumber}`;
         });
         
         // Botón flotante de WhatsApp
